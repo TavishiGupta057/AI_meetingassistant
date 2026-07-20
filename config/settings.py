@@ -1,7 +1,12 @@
 """Configuration settings for the AI Meeting Assistant"""
 import os
+from pathlib import Path
 from pydantic_settings import BaseSettings
 from typing import Optional
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_DB_PATH = BASE_DIR / "ai_meeting_assistant.db"
 
 
 class Settings(BaseSettings):
@@ -9,8 +14,8 @@ class Settings(BaseSettings):
     
     # Database
     DATABASE_URL: str = os.getenv(
-        "DATABASE_URL", 
-        "postgresql://user:password@localhost:5432/ai_meeting_assistant"
+        "DATABASE_URL",
+        f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
     )
     
     # FastAPI

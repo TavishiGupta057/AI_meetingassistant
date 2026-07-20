@@ -1,8 +1,7 @@
 """SQLAlchemy database models for AI Meeting Assistant"""
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, Text, DateTime, Float, Boolean, ForeignKey, Enum, JSON
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import declarative_base, relationship
 import enum
 
 Base = declarative_base()
@@ -169,7 +168,7 @@ class Embedding(Base):
     faiss_index_id = Column(Integer, nullable=True)  # Index in FAISS
     
     chunk_type = Column(String(50))  # "transcript", "summary", "action_item", "decision", "risk"
-    metadata = Column(JSON, default={})  # Additional metadata
+    embedding_metadata = Column(JSON, default={})  # Additional metadata
     
     created_at = Column(DateTime, default=datetime.utcnow)
     

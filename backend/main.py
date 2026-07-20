@@ -1,6 +1,7 @@
 """Main FastAPI application"""
 from fastapi import FastAPI, Depends, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 from datetime import datetime
 import os
@@ -62,8 +63,8 @@ async def shutdown_event():
 async def health_check(db: Session = Depends(get_db)):
     """Check API health and database connectivity"""
     try:
-        # Test database connection
-        db.execute("SELECT 1")
+        # Test database connection using a lightweight SQL expression
+        db.execute(text("SELECT 1"))
         db_status = "healthy"
     except Exception as e:
         logger.error(f"Database health check failed: {e}")
